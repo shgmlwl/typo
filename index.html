@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Typography Case Archive</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Pretendard", "Noto Sans KR", sans-serif;
+        background: #ffffff;
+        color: #111;
+        line-height: 1.75;
+      }
+
+      #layout {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 32px 28px 120px;
+      }
+
+      .page-title {
+        margin-bottom: 44px;
+      }
+
+      .page-title .topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .page-title h1 {
+        margin: 0;
+        font-size: 52px;
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .page-title p {
+        margin: 12px 0 0;
+        font-size: 18px;
+      }
+
+      section {
+        padding: 26px 0 40px;
+      }
+
+      .accordion-btn {
+        width: 100%;
+        border: none;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .number-circle {
+        width: 36px;
+        height: 36px;
+        border: 2px solid #111;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+        background: transparent;
+        line-height: 1;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+
+      .section-title-wrap h2 {
+        margin: 0;
+        font-size: 44px;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+
+      .section-title-wrap .subtitle {
+        margin-top: 6px;
+        font-size: 15px;
+      }
+
+      .arrow {
+        font-size: 32px;
+        line-height: 1;
+        font-weight: 400;
+        transition: transform 0.3s ease;
+        padding-top: 4px;
+        flex-shrink: 0;
+      }
+
+      section.active .arrow {
+        transform: rotate(180deg);
+      }
+
+      .content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.45s ease;
+      }
+
+      .content-inner {
+        padding-top: 28px;
+      }
+
+      .meta-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        font-size: 13px;
+        margin-bottom: 30px;
+      }
+
+      .case-grid {
+        display: grid;
+        grid-template-columns: minmax(320px, 520px) minmax(280px, 1fr);
+        gap: 40px 60px;
+        align-items: start;
+      }
+
+      .case-image {
+        width: 100%;
+        display: block;
+        margin-top: 18px;
+      }
+
+      .text-block h3 {
+        margin: 0 0 18px;
+        font-size: 34px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+        background: linear-gradient(transparent 65%, #fa9aff 65%);
+        display: inline;
+      }
+
+      .text-block p {
+        margin: 0 0 12px;
+        font-size: 17px;
+      }
+
+      .info-list {
+        margin-top: 24px;
+      }
+
+      .info-item {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .info-item strong {
+        display: inline-block;
+        min-width: 52px;
+      }
+
+      .link-list {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+      }
+
+      .link-list a {
+        color: #fa9aff;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 980px) {
+        .case-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .page-title h1 {
+          font-size: 40px;
+        }
+
+        .section-title-wrap h2 {
+          font-size: 34px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        #layout {
+          padding: 24px 16px 90px;
+        }
+
+        .page-title .topline,
+        .meta-line {
+          font-size: 11px;
+        }
+
+        .page-title h1 {
+          font-size: 32px;
+        }
+
+        .page-title p {
+          font-size: 16px;
+        }
+
+        .number-circle {
+          width: 20px;
+          height: 20px;
+          font-size: 14px;
+          border-width: 2px;
+          margin-top: 3px;
+        }
+
+        .section-title-wrap h2 {
+          font-size: 26px;
+        }
+
+        .text-block h3 {
+          font-size: 22px;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+        }
+
+        .text-block p,
+        .info-item {
+          font-size: 15px;
+        }
+
+        .arrow {
+          font-size: 22px;
+          padding-top: 2px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="layout">
+      <header class="page-title">
+        <div class="topline">
+          <span>Typography Archive</span>
+          <span>7 Cases</span>
+        </div>
+      </header>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">1</div>
+              <div class="section-title-wrap">
+                <h2>눈이 바빠지는</h2>
+                <div class="subtitle">공공 안내 지도</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Public Typography</span>
+              <span>Map / Street / Text Structure</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/map.jpeg"
+                  alt="일본 골목 상점 지도"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>상점정보 표시</h3>
+                <p>
+                  상점 이름과 위치 정보가 타이포그래피 중심으로 구성된 공공
+                  지도이다. 색상 시스템을 활용해 업종을 구분하고, 글자 크기와
+                  배치를 통해 정보 위계를 형성한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>일본 골목 상점 지도
+                  </div>
+                  <div class="info-item">
+                    <strong>매체</strong>공공 안내 지도 (벽면 설치)
+                  </div>
+                  <div class="info-item">
+                    <strong>위치</strong>일본 후쿠오카현 이이즈카시
+                  </div>
+                </div>
+
+                <div class="link-list">
+                  <a
+                    href="https://www.google.com/maps/place/%EC%9D%BC%EB%B3%B8+%ED%9B%84%EC%BF%A0%EC%98%A4%EC%B9%B4%ED%98%84+%EC%9D%B4%EC%9D%B4%EC%A6%88%EC%B9%B4%EC%8B%9C/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >위치 보기</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">2</div>
+              <div class="section-title-wrap">
+                <h2>글자 퍼포먼스형</h2>
+                <div class="subtitle">뮤직비디오</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Screen Typography</span>
+              <span>Performance / Repetition / Space</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/kickflip.jpeg"
+                  alt="킥플립, 응 그래 뮤직비디오 타이포그래피 장면"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>타이포그래피 공간장치</h3>
+                <p>
+                  “응 그래”라는 타이포그래피가 반복적으로 배치되며 화면의 공간
+                  구조를 형성한다. 글자의 크기와 방향, 간격이 자유롭게
+                  확장되면서 문장을 읽기보다 그래픽 패턴처럼 작동한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>킥플립, 〈응 그래〉 뮤직비디오
+                  </div>
+                  <div class="info-item"><strong>매체</strong>영상 매체</div>
+                </div>
+
+                <div class="link-list">
+                  <a
+                    href="https://www.youtube.com/watch?v=L__ITOj-g8E"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >뮤직비디오 보기</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">3</div>
+              <div class="section-title-wrap">
+                <h2>직관적인</h2>
+                <div class="subtitle">코드 에디터</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Interface Typography</span>
+              <span>Code / Syntax / System</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/vscode.jpg"
+                  alt="Visual Studio Code 화면"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>패턴형 타이포 요소</h3>
+                <p>
+                  키워드, 문자열, 숫자, 주석 등이 서로 다른 색으로 표시되며
+                  들여쓰기와 문법 구조를 통해 코드 정보를 빠르게 이해할 수 있게
+                  한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>Visual Studio Code
+                  </div>
+                  <div class="info-item">
+                    <strong>매체</strong>개발 도구 인터페이스
+                  </div>
+                </div>
+
+                <div class="link-list">
+                  <a
+                    href="documents/document.rtf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    디자인이 안된 코드
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">4</div>
+              <div class="section-title-wrap">
+                <h2>집중형</h2>
+                <div class="subtitle">옥외 광고</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Outdoor Typography</span>
+              <span>Scale / Title / Distance</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/midnights.jpeg"
+                  alt="Taylor Swift Midnights 빌보드 광고"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>단순하고 강한 타이틀 구성</h3>
+                <p>
+                  대형 옥외 광고의 특성에 맞게 아티스트 이름과 앨범 제목을 크게
+                  배치한 타이틀 중심 타이포그래피이다. 단순한 구성과 강한 색
+                  대비를 통해 멀리서도 메시지를 명확하게 전달한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>Taylor Swift 〈Midnights〉 빌보드 광고
+                  </div>
+                  <div class="info-item"><strong>매체</strong>옥외 광고</div>
+                </div>
+
+                <div class="link-list">
+                  <a
+                    href="https://en.wikipedia.org/wiki/Midnights"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >앨범 정보 보기</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">5</div>
+              <div class="section-title-wrap">
+                <h2>완벽주의자</h2>
+                <div class="subtitle">모바일 시간표</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Mobile Typography</span>
+              <span>Grid / Schedule / Order</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/timetable.jpeg"
+                  alt="에브리타임 시간표"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>요일 × 시간 그리드</h3>
+                <p>
+                  요일과 시간을 기준으로 한 명확한 그리드 시스템을 통해 강의
+                  정보를 정리한다. 색상과 볼드체를 활용해 과목을 구분하고 정보의
+                  위계를 형성한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>에브리타임 시간표
+                  </div>
+                  <div class="info-item">
+                    <strong>매체</strong>모바일 인터페이스
+                  </div>
+                </div>
+
+                <div class="link-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">6</div>
+              <div class="section-title-wrap">
+                <h2>냉정한 정보 정리</h2>
+                <div class="subtitle">지류 문서</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Document Typography</span>
+              <span>Table / Cost / Hierarchy</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/medical-bill.jpeg"
+                  alt="진료비 내역서"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>표 기반 정보 구조</h3>
+                <p>
+                  금액 정보와 항목 구조를 중심으로 한 표 기반 타이포그래피
+                  시스템이다. 글자 크기와 행간, 표 구조를 통해 정보의 중요도가
+                  드러나며 복잡한 의료 정보를 질서 있게 정리한다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>진료비 내역서
+                  </div>
+                  <div class="info-item"><strong>매체</strong>지류 문서</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <button class="accordion-btn" type="button">
+          <div class="section-head">
+            <div class="title-group">
+              <div class="number-circle">7</div>
+              <div class="section-title-wrap">
+                <h2>즉시 인식형</h2>
+                <div class="subtitle">모바일 쿠폰</div>
+              </div>
+            </div>
+            <div class="arrow">⌄</div>
+          </div>
+        </button>
+
+        <div class="content">
+          <div class="content-inner">
+            <div class="meta-line">
+              <span>Coupon Typography</span>
+              <span>Recognition / Order / Function</span>
+            </div>
+
+            <div class="case-grid">
+              <div class="visual">
+                <img
+                  class="case-image"
+                  src="images/giftcon.jpeg"
+                  alt="모바일 기프트콘 화면"
+                />
+              </div>
+
+              <div class="text-block">
+                <h3>단계적 정보 위계 구조</h3>
+                <p>
+                  상품 이미지, 상호명, 상품명, 바코드가 단계적으로 배열된 정보
+                  위계 구조를 가진 인터페이스이다. 서체 크기와 여백을 통해
+                  사용자가 필요한 정보를 빠르게 인식할 수 있도록 설계되어 있다.
+                </p>
+
+                <div class="info-list">
+                  <div class="info-item">
+                    <strong>사례</strong>모바일 기프트콘
+                  </div>
+                  <div class="info-item">
+                    <strong>매체</strong>모바일 쿠폰 인터페이스
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const sections = document.querySelectorAll("section");
+
+      sections.forEach((section) => {
+        const button = section.querySelector(".accordion-btn");
+        const content = section.querySelector(".content");
+
+        button.addEventListener("click", () => {
+          const isActive = section.classList.contains("active");
+
+          if (isActive) {
+            section.classList.remove("active");
+            content.style.maxHeight = null;
+          } else {
+            section.classList.add("active");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        document
+          .querySelectorAll("section.active .content")
+          .forEach((content) => {
+            content.style.maxHeight = content.scrollHeight + "px";
+          });
+      });
+    </script>
+  </body>
+</html>
